@@ -20,8 +20,10 @@ move, and the loop ends when the env answers `{"status": "done"}`.
   Killers/history reset each game; the transposition table is cleared
   at the start of each game too (an unbounded TT would OOM the 512 MB
   trial container).
-- `main.py` is the engine compressed (zlib + base85) with a tiny
-  unpacker; the source it unpacks is the engine above.
+- `main.py` is the engine packed with the kit's `makefun compress`
+  (lzma + a tiny unpacker); the readable source it unpacks is the
+  engine above, authored in its own agent session
+  (`dev/engine_authored.py`).
 
 ## The lifecycle
 
@@ -32,7 +34,7 @@ move, and the loop ends when the env answers `{"status": "done"}`.
 
 ## Size
 
-- `main.py` is the whole engine: 3,292 bytes, Python 3.13 standard
+- `main.py` is the whole engine: 3,604 bytes, Python 3.13 standard
   library only. It reads, imports or execs no other file.
 - The repository is at most 8,192 bytes in all, no file over 4,096.
 
